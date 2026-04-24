@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLUB XVII — Vision OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --ink: #0f0e0a;
+  --cream: #ede8dc;
+  --gold: #b8860b;
+  --gold-light: #f0d060;
+  --rust: #8b3a2a;
+  --sage: #4a5e4a;
+  --muted: #7a7060;
+  --border: #d4c8b0;
+  --panel: #faf7f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  min-height: 100vh;
+  padding: 32px 16px 80px;
+}
+
+/* grain texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.w { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* ── MASTHEAD ── */
+.masthead {
+  text-align: center;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+.issue-line {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 12vw, 80px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 0.9;
+  color: var(--ink);
+}
+.logo span { color: var(--gold); }
+.tagline {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0;
+}
+
+/* ── NORTH STAR ── */
+.north-star {
+  background: var(--ink);
+  color: var(--gold-light);
+  padding: 28px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.north-star::before {
+  content: '✦';
+  position: absolute;
+  right: 20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  opacity: 0.06;
+}
+.ns-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.ns-statement {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 4vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+}
+.ns-sub { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+
+/* ── SECTION HEADER ── */
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  margin-top: 28px;
+}
+.sec-head-line { flex: 1; height: 1px; background: var(--border); }
+.sec-head-text {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── PHASE TIMELINE ── */
+.phases { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+.phase {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.phase:hover { border-color: var(--gold); transform: translateX(4px); }
+.phase.active { border-color: var(--gold); border-left: 4px solid var(--gold); }
+.phase-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.phase-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--border);
+  line-height: 1;
+}
+.phase.active .phase-num { color: var(--gold); }
+.phase-period { font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+.phase-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.phase-income {
+  font-size: 11px;
+  color: var(--sage);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.phase-actions { display: flex; flex-direction: column; gap: 5px; }
+.action-item {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.action-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.phase.active .action-dot { background: var(--gold); }
+.phase-money {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+.phase-money span { font-weight: 700; color: var(--sage); }
+
+/* ── PILLARS ── */
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+.pillar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+.pillar-icon { font-size: 24px; margin-bottom: 8px; }
+.pillar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.pillar-body { font-size: 10px; color: var(--muted); line-height: 1.7; }
+.pillar-url { font-size: 9px; color: var(--gold); margin-top: 8px; letter-spacing: 1px; }
+
+/* ── DAILY OS ── */
+.daily-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.daily-block {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 14px;
+  text-align: center;
+}
+.daily-time { font-size: 20px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.daily-label { font-size: 10px; color: var(--muted); margin-bottom: 8px; letter-spacing: 1px; }
+.daily-tasks { font-size: 10px; color: var(--ink); line-height: 1.8; }
+
+/* ── MONEY TRACKER ── */
+.money-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+}
+.money-row:last-child { border-bottom: none; }
+.money-label { color: var(--muted); }
+.money-val { font-weight: 700; }
+.money-val.gold { color: var(--gold); }
+.money-val.sage { color: var(--sage); }
+.money-val.rust { color: var(--rust); }
+.money-bar { height: 3px; background: var(--border); margin-top: 4px; border-radius: 2px; }
+.money-bar-fill { height: 100%; border-radius: 2px; background: var(--gold); }
+
+/* ── RULES ── */
+.rules { display: flex; flex-direction: column; gap: 8px; }
+.rule {
+  display: flex;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border-left: 3px solid var(--border);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.rule:hover { border-left-color: var(--gold); }
+.rule-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--border);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+/* ── CHECKBOX TRACKER ── */
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.check-item.done { background: var(--cream); border-color: var(--sage); color: var(--ink); }
+.check-item.done .chk { background: var(--sage); border-color: var(--sage); color: #fff; }
+.chk {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  margin-top: 1px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 3px double var(--ink);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.w > * { animation: fadeUp 0.5s ease both; }
+.w > *:nth-child(1){animation-delay:.05s}
+.w > *:nth-child(2){animation-delay:.12s}
+.w > *:nth-child(3){animation-delay:.18s}
+.w > *:nth-child(4){animation-delay:.25s}
+.w > *:nth-child(5){animation-delay:.32s}
+.w > *:nth-child(6){animation-delay:.38s}
+.w > *:nth-child(7){animation-delay:.44s}
+.w > *:nth-child(8){animation-delay:.50s}
+.w > *:nth-child(9){animation-delay:.56s}
+.w > *:nth-child(10){animation-delay:.62s}
+
+@media(max-width:480px) {
+  .pillars { grid-template-columns: 1fr; }
+  .daily-grid { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="w">
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="issue-line">Personal Operating System · Est. 2025 · 10-Year Vision</div>
+  <div class="logo">CLUB<span>XVII</span></div>
+  <div class="tagline">Build the audience · Build the tools · Accept the income</div>
+</div>
+
+<!-- NORTH STAR -->
+<div class="north-star">
+  <div class="ns-label">// North Star</div>
+  <div class="ns-statement">Become the person people trust, build the tools they need, and let the ecosystem pay you — while you create.</div>
+  <div class="ns-sub">Not a trader. Not an employee. A builder. ClubXVII.com is the hub. Content is the engine. Products are the proof. Real estate and business ownership is the destination.</div>
+</div>
+
+<!-- THE 4 PILLARS -->
+<div class="sec-head"><div class="sec-head-line"></div><div class="sec-head-text">The Four Pillars</div><div class="sec-head-line"></div></div>
+
+<div class="pillars">
+  <div class="pillar">
+    <div class="pillar-icon">📡</div>
+    <div class="pillar-title">Content</div>
+    <div class="pillar-body">Talk to people. Make videos. Share what you know. Finance, investing, building, life. You shoot, your editors work, it compounds while you sleep. Consistency is the only metric that matters right now.</div>
+  </div>
+  <div class="pillar">
+    <div class="pillar-icon">🛠</div>
+    <div class="pillar-title">Products</div>
+    <div class="pillar-body">Digital bundle. BlastFinder app. Journals, reads, guides. Tools you'd use yourself. Build once, sell forever. Start free to build the audience, monetize when the trust is there.</div>
+    <div class="pillar-url">clubxvii.com/tools</div>
+  </div>
+  <div class="pillar">
+    <div class="pillar-icon">🤝</div>
+    <div class="pillar-title">Community</div>
+    <div class="pillar-body">Book-a-meeting. Direct access. People need someone real to talk to. You are that person. Keep it open now, structure it later. ClubXVII is the brand. Build loyalty before revenue.</div>
+    <div class="pillar-url">clubxvii.com/book</div>
+  </div>
+  <div class="pillar">
+    <div class="pillar-icon">🏗</div>
+    <div class="pillar-title">The Facility</div>
+    <div class="pillar-body">Your owned business. Physical or digital — the space where everything comes together. $20K/month floor. This is where the content, the community, and the products all point toward.</div>
+  </div>
+</div>
+
+<!-- PHASE TIMELINE -->
+<div class="sec-head"><div class="sec-head-line"></div><div class="sec-head-text">10-Year Roadmap</div><div class="sec-head-line"></div></div>
+
+<div class="phases">
+
+  <div class="phase active" onclick="togglePhase(this)">
+    <div class="phase-top">
+      <div class="phase-num">01</div>
+      <div class="phase-period">Now → Year 2</div>
+    </div>
+    <div class="phase-title">Plant Everything</div>
+    <div class="phase-income">Income: $50K/yr → $75K/yr target</div>
+    <div class="phase-actions">
+      <div class="action-item"><div class="action-dot"></div>Launch ClubXVII.com — landing page, booking link, everything open and free</div>
+      <div class="action-item"><div class="action-dot"></div>Start filming. One video a week minimum. Finance, life, building. Don't overthink the topic</div>
+      <div class="action-item"><div class="action-dot"></div>Build the digital bundle — even one product. BlastFinder MVP or a single guide/journal</div>
+      <div class="action-item"><div class="action-dot"></div>DCA $500/mo into XLK automatically. Never touch it. Set and forget</div>
+      <div class="action-item"><div class="action-dot"></div>Money Market stays for life purchases — car, ring, emergency. That's its job</div>
+      <div class="action-item"><div class="action-dot"></div>Talk to people. Take the meetings. Build real relationships. These are your first audience</div>
+    </div>
+    <div class="phase-money">
+      <div>XLK after 2 years</div><span>~$13K</span>
+      <div>Focus:</div><span>Build, not earn</span>
+    </div>
+  </div>
+
+  <div class="phase" onclick="togglePhase(this)">
+    <div class="phase-top">
+      <div class="phase-num">02</div>
+      <div class="phase-period">Year 2 → Year 5</div>
+    </div>
+    <div class="phase-title">Grow the Signal</div>
+    <div class="phase-income">Income: $75K → $150K/yr target</div>
+    <div class="phase-actions">
+      <div class="action-item"><div class="action-dot"></div>Content is consistent. Audience is real. Start monetizing — digital bundle, sponsorships, consulting</div>
+      <div class="action-item"><div class="action-dot"></div>Add AUR + IDRV as small positions as income grows. Keep XLK as the core</div>
+      <div class="action-item"><div class="action-dot"></div>Increase XLK DCA as income grows — 10% of whatever you make, always</div>
+      <div class="action-item"><div class="action-dot"></div>Hire or keep your editor. Protect your creation time fiercely</div>
+      <div class="action-item"><div class="action-dot"></div>First child comes — build systems now so nothing collapses when life gets louder</div>
+      <div class="action-item"><div class="action-dot"></div>Facility concept gets clearer. Start researching. Talk to people doing it</div>
+    </div>
+    <div class="phase-money">
+      <div>XLK after 5 years</div><span>~$45K</span>
+      <div>Focus:</div><span>Scale what works</span>
+    </div>
+  </div>
+
+  <div class="phase" onclick="togglePhase(this)">
+    <div class="phase-top">
+      <div class="phase-num">03</div>
+      <div class="phase-period">Year 5 → Year 8</div>
+    </div>
+    <div class="phase-title">Build the Machine</div>
+    <div class="phase-income">Income: $150K → $500K/yr target</div>
+    <div class="phase-actions">
+      <div class="action-item"><div class="action-dot"></div>Facility is real. Team is in place. You are the vision, not the labor</div>
+      <div class="action-item"><div class="action-dot"></div>Content is now marketing for the facility and products — fully integrated</div>
+      <div class="action-item"><div class="action-dot"></div>XLK portfolio is meaningful ($80K+). Portfolio starts doing real work</div>
+      <div class="action-item"><div class="action-dot"></div>Trips are funded by income, not savings. Savings stays untouched</div>
+      <div class="action-item"><div class="action-dot"></div>House is in the picture. Down payment comes from income, not from selling XLK</div>
+      <div class="action-item"><div class="action-dot"></div>You stop thinking about money because systems handle it</div>
+    </div>
+    <div class="phase-money">
+      <div>XLK after 8 years</div><span>~$130K</span>
+      <div>Focus:</div><span>Systems, not hustle</span>
+    </div>
+  </div>
+
+  <div class="phase" onclick="togglePhase(this)">
+    <div class="phase-top">
+      <div class="phase-num">04</div>
+      <div class="phase-period">Year 8 → Year 10+</div>
+    </div>
+    <div class="phase-title">Accept the Income</div>
+    <div class="phase-income">Income: $500K/mo is the ceiling you built toward</div>
+    <div class="phase-actions">
+      <div class="action-item"><div class="action-dot"></div>Multiple income streams all running without your daily attention</div>
+      <div class="action-item"><div class="action-dot"></div>XLK + portfolio is $200K+ and growing fast — compounding does the work</div>
+      <div class="action-item"><div class="action-dot"></div>Content creation is now a joy, not a job — because you built it right from the start</div>
+      <div class="action-item"><div class="action-dot"></div>The facility generates income. The products generate income. The audience generates income</div>
+      <div class="action-item"><div class="action-dot"></div>You are positioned to receive whatever level of income shows up — nothing ties you down</div>
+      <div class="action-item"><div class="action-dot"></div>Written in. It happens.</div>
+    </div>
+    <div class="phase-money">
+      <div>XLK after 10 years</div><span>~$210K</span>
+      <div>Focus:</div><span>Receive, don't chase</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- DAILY OS -->
+<div class="sec-head"><div class="sec-head-line"></div><div class="sec-head-text">Daily Operating System — Right Now</div><div class="sec-head-line"></div></div>
+
+<div class="daily-grid">
+  <div class="daily-block">
+    <div class="daily-time">AM</div>
+    <div class="daily-label">Create</div>
+    <div class="daily-tasks">Film or record<br>One piece of content<br>Don't edit — just shoot<br>Send to editor</div>
+  </div>
+  <div class="daily-block">
+    <div class="daily-time">MID</div>
+    <div class="daily-label">Build</div>
+    <div class="daily-tasks">Work on product<br>ClubXVII.com<br>BlastFinder<br>Talk to one person</div>
+  </div>
+  <div class="daily-block">
+    <div class="daily-time">PM</div>
+    <div class="daily-label">Learn & Plan</div>
+    <div class="daily-tasks">Read / research<br>Review finances<br>Plan tomorrow<br>Protect your rest</div>
+  </div>
+</div>
+
+<!-- MONEY SNAPSHOT -->
+<div class="sec-head"><div class="sec-head-line"></div><div class="sec-head-text">Money — Right Now</div><div class="sec-head-line"></div></div>
+
+<div style="background:var(--panel);border:1px solid var(--border);padding:20px;">
+  <div class="money-row">
+    <div class="money-label">Monthly income</div>
+    <div class="money-val">~$4,167</div>
+  </div>
+  <div class="money-row">
+    <div class="money-label">XLK DCA (10% income) — automatic, never touch</div>
+    <div class="money-val sage">$500/mo → XLK</div>
+  </div>
+  <div class="money-row">
+    <div class="money-label">Money Market — life purchases only</div>
+    <div class="money-val gold">Cash buffer · stays liquid</div>
+  </div>
+  <div class="money-row">
+    <div class="money-label">Est. life withdrawals/year</div>
+    <div class="money-val rust">~$10,000/yr</div>
+  </div>
+  <div class="money-row">
+    <div class="money-label">XLK projected — 10 years (15% CAGR)</div>
+    <div class="money-val sage">~$210,000</div>
+  </div>
+  <div class="money-row">
+    <div class="money-label">XLK projected — 20 years (15% CAGR)</div>
+    <div class="money-val gold">~$820,000</div>
+  </div>
+  <div class="money-row">
+    <div>
+      <div class="money-label">Rule: as income grows, DCA grows. Always 10%.</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px;">$20K/mo income = $2,000/mo into XLK. Automatic.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="sec-head"><div class="sec-head-line"></div><div class="sec-head-text">Non-Negotiable Rules</div><div class="sec-head-line"></div></div>
+
+<div class="rules">
+  <div class="rule"><div class="rule-num">1</div><div>Never touch XLK. Not for a car. Not for a vacation. Not for anything. It has one job: grow for 20 years.</div></div>
+  <div class="rule"><div class="rule-num">2</div><div>10% of every dollar earned goes to XLK before anything else. Raise income, raise the contribution. Never lower it.</div></div>
+  <div class="rule"><div class="rule-num">3</div><div>Create something every single day. Even small. Especially when you don't feel like it. That's when it matters most.</div></div>
+  <div class="rule"><div class="rule-num">4</div><div>Protect your attention. Trading, scrolling, busywork — these are the enemy of the thing you're building. Your focus is the asset.</div></div>
+  <div class="rule"><div class="rule-num">5</div><div>ClubXVII is open to everyone, free, right now. Build trust first. Monetize second. Never reverse that order.</div></div>
+  <div class="rule"><div class="rule-num">6</div><div>The facility, the ring, the house, the trips — these come from income, not from savings. Never sell XLK to fund your life.</div></div>
+  <div class="rule"><div class="rule-num">7</div><div>It is written. Act accordingly.</div></div>
+</div>
+
+<!-- TODAY CHECKLIST -->
+<div class="sec-head"><div class="sec-head-line"></div><div class="sec-head-text">Start Today — Click When Done</div><div class="sec-head-line"></div></div>
+
+<div class="check-grid">
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Set up ClubXVII.com landing page</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Add a booking link (cal.com is free)</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Film your first video — anything</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Set up automatic $500/mo XLK investment</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Write down what BlastFinder does in one sentence</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Tell one person what you're building</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Stop researching. Start doing.</div>
+  <div class="check-item" onclick="toggleCheck(this)"><div class="chk">✓</div>Come back to this dashboard when you drift</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  ClubXVII · Personal Operating System · Built April 2026 · Revisit Every 90 Days
+</div>
+
+</div><!-- /w -->
+
+<script>
+function togglePhase(el) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('done');
+}
+</script>
+</body>
+</html>
